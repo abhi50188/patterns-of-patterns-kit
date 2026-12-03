@@ -1,0 +1,6 @@
+work/
+record/
+__pycache__/
+.letterbox_*.json
+.summary_*.json
+summary/summary.txt
