@@ -1,0 +1,7 @@
+# summary -> summary.txt (the shape of a report: data in, read, combine, send)
+base: BASE CASE ✓
+full: python3 bring.py && python3 read.py && python3 union.py && python3 send.py
+send | send.py | gets .summary_union.json from union | stop "no combined summary" | run: python3 send.py
+union | union.py | gets .summary_rules.json from read | stop "no rules file"; gets .summary_data.json from bring | stop "no data file" | run: python3 union.py
+read | read.py | gets .summary_data.json from bring | stop "no data file"; gets rules.md from outside | stop "no rules.md" | run: python3 read.py
+bring | bring.py | gets data.csv from outside | stop "no data.csv" | run: python3 bring.py

@@ -1,0 +1,7 @@
+# letterbox -> the fewest-word chains for one board
+# One line per level, outermost first. Each level: name | script | what it gets | its named stop | how to run it alone.
+base: MERGE:
+full: python3 letterbox.py LTF XUP OSR ZBI --n 6
+merge | letterbox.py | gets .letterbox_accepted.json from read | stop "no accepted-word file" | run: python3 -c "import letterbox; letterbox.merge(6)"
+read | vocab.py | gets .letterbox_words.json from gather | stop "no word file" | run: python3 vocab.py
+gather | letterbox.py | from outside: the board's four sides (arguments)
